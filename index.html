@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- v5.1-clean-v4design -->
+<!DOCTYPE html><!-- v5.2 -->
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
@@ -90,10 +90,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .bar{height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FF3D81,#8B5CF6)}
 .res{font:700 1.6rem Georgia,serif;margin:8px 0}
-.ice{background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;font-size:.8rem;margin-top:8px}
-.rx{display:flex;gap:8px;justify-content:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
-.rx button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-size:1.15rem}
-.rx button:active{transform:scale(1.2)}
 .gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .gifts button{background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:14px;padding:8px 2px;font-size:1.4rem}
 .gifts button:active{background:rgba(255,61,129,.15);border-color:var(--p)}
@@ -112,6 +108,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .hrt{position:fixed;pointer-events:none;z-index:0;font-size:.9rem;opacity:0;animation:fh linear infinite}
 @keyframes fh{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.22}90%{opacity:.07}100%{transform:translateY(-5vh) rotate(360deg);opacity:0}}
 .spin{width:44px;height:44px;border:3px solid rgba(255,61,129,.2);border-top-color:var(--p);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto 14px}
+.mpanel{position:fixed;top:58px;right:10px;z-index:150;width:230px;background:rgba(7,0,14,.97);border:1px solid var(--bd);border-radius:16px;padding:13px;transform:scale(.9) translateY(-8px);opacity:0;pointer-events:none;transition:all .2s}
+.mpanel.on{transform:none;opacity:1;pointer-events:all}
+.track{display:flex;align-items:center;gap:8px;padding:7px 9px;margin-bottom:5px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:.76rem;cursor:pointer}
+.track span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track.on{border-color:var(--p);background:rgba(255,61,129,.08)}.track b{color:var(--p);animation:eq .5s ease infinite alternate}
+@keyframes eq{from{opacity:.3}to{opacity:1}}
+.addbtn{display:block;text-align:center;background:rgba(255,61,129,.12);border:1px dashed rgba(255,61,129,.4);border-radius:10px;padding:8px;font-size:.78rem;color:var(--p);cursor:pointer;margin-top:6px}
+.pill.on{background:rgba(240,180,41,.2);border-color:rgba(240,180,41,.4)}
 </style>
 </head>
 <body>
@@ -140,14 +144,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
   </div>
   <div class="pg" id="pgShop"><div class="mu" id="shopCoins" style="color:var(--gold);font-size:.9rem"></div><div class="grid" id="shopGrid"></div><div class="mu">Рамки видно всім у грі</div></div>
   <div class="pg" id="pgTop">
-    <div class="sel"><button class="on" data-f="kisses">💋 Поцілунки</button><button data-f="gifts">🎁 Подарунки</button></div>
+    <div class="sel"><button class="on" data-f="kisses">💋 Поцілунки</button><button data-f="gifts">🎁 Подарунки</button><button data-f="music">🎵 Музика</button></div>
     <div class="col" id="lb"></div>
   </div>
   <div class="pg" id="pgSet">
     <div class="card set"><span>🔔 Звук</span><div class="sel" id="sSound"><button data-v="1">Так</button><button data-v="0">Ні</button></div></div>
     <div class="card set"><span>🎯 Раундів</span><div class="sel" id="sRounds"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="0">∞</button></div></div>
     <div class="card set"><span>⏱ Секунд на хід</span><div class="sel" id="sTimer"><button data-v="10">10</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="0">∞</button></div></div>
-    <div class="mu">Налаштування застосовуються, коли ти створюєш кімнату · v5.1</div>
+    <div class="mu">Налаштування застосовуються, коли ти створюєш кімнату · v5.2</div>
   </div>
 </div>
 
@@ -171,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 <div class="scr" id="sGame" style="padding-top:8px">
   <div class="top">
     <div><div class="mu" id="gRound">Раунд 1</div><div style="font:italic 1rem Georgia,serif" id="gWho">...</div></div>
-    <div class="row"><button class="pill" id="chatBtn" onclick="toggleChat()">💬</button><button class="pill" onclick="leave()">✕</button></div>
+    <div class="row"><button class="pill" id="musicBtn" onclick="toggleMusic()">🎵</button><button class="pill" id="chatBtn" onclick="toggleChat()">💬</button><button class="pill" onclick="leave()">✕</button></div>
   </div>
   <div class="row" style="margin:6px 0"><span class="pill">💋 <b id="gK">0</b></span><span class="pill">🙈 <b id="gN">0</b></span><span class="pill">🪙 <b id="gC">0</b></span><span class="pill">Кімната <b id="gCode">----</b></span></div>
   <div class="ring" id="ring"><div class="disc"></div><div class="bottle" id="bottle"></div><div id="dots"></div></div>
@@ -188,9 +192,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
   <div class="bar"><i id="vBar"></i></div>
   <div id="vAsk"><div style="margin-bottom:10px" id="vQ">Поцілувати?</div><div class="row"><button class="btn" style="padding:12px" onclick="castVote(true)">❤️ Так</button><button class="btn ghost" style="padding:12px" onclick="castVote(false)">Ні</button></div></div>
   <div id="vWait" class="mu" style="display:none">⏳ Чекаємо рішення...</div>
-  <div id="vRes" style="display:none"><div class="res" id="vResT"></div><div class="ice" id="vIce" style="display:none"></div></div>
-  <div class="rx"><button onclick="react('🔥')">🔥</button><button onclick="react('😂')">😂</button><button onclick="react('👀')">👀</button><button onclick="react('💀')">💀</button><button onclick="react('👏')">👏</button></div>
-</div></div>
+  <div id="vRes" style="display:none"><div class="res" id="vResT"></div></div></div></div>
 
 <!-- GIFT SHEET -->
 <div class="ov bot" id="oGift" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet">
@@ -198,6 +200,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
   <div class="gifts" id="gfGrid"></div>
   <button class="btn ghost" style="margin-top:12px;padding:10px" onclick="$('oGift').classList.remove('on')">Закрити</button>
 </div></div>
+
+<!-- MUSIC -->
+<div class="mpanel" id="mpanel">
+  <div class="mu" style="letter-spacing:2px;margin-bottom:8px">🎵 МУЗИКА</div>
+  <div id="trackList"></div>
+  <label class="addbtn" onclick="$('mFile').click()">＋ Додати з телефону</label>
+  <input type="file" id="mFile" accept="audio/*" multiple style="display:none" onchange="addTracks(this)">
+  <div class="row" style="margin-top:10px"><span class="mu">🔈</span><input type="range" min="0" max="100" value="60" oninput="setVol(this.value)" style="flex:1;accent-color:var(--p)"><span class="mu">🔊</span></div>
+  <div class="mu" id="nowP" style="text-align:center;margin-top:6px;min-height:14px"></div>
+</div>
 
 <!-- CHAT -->
 <div class="chat" id="chat">
@@ -214,7 +226,6 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 const MAXP=8,PREFIX='km-room-',KISS=10;
 const GIFTS=[{i:'🌹',c:5},{i:'💌',c:8},{i:'🍫',c:10},{i:'🎂',c:12},{i:'🧸',c:15},{i:'🥂',c:20},{i:'⭐',c:25},{i:'💍',c:30}];
 const FRAMES=[{id:'gold',n:'Золота',i:'💛',c:50},{id:'hearts',n:'Серця',i:'💋',c:80},{id:'fire',n:'Вогонь',i:'🔥',c:120},{id:'vip',n:'VIP',i:'💜',c:200},{id:'sakura',n:'Сакура',i:'🌸',c:220},{id:'galaxy',n:'Галактика',i:'🌌',c:250},{id:'rainbow',n:'Веселка',i:'🌈',c:300},{id:'diamond',n:'Діамант',i:'💎',c:350}];
-const ICE=['Запитай: який трек зараз у настрої?','Запитай: кава чи чай — і чому?','Запитай: ідеальний вечір у 5 словах?','Запитай: куди б поїхали просто зараз?','Запитай: піца з ананасом — так чи злочин?'];
 const PO={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}};
 
 // ---------- storage ----------
@@ -290,7 +301,7 @@ async function loadLb(f){
     const v=(await db.ref('kiss_leaderboard').once('value')).val();
     if(!v){el.innerHTML='<div class="mu" style="text-align:center">Поки порожньо. Будь першим!</div>';return}
     const a=Object.values(v).sort((x,y)=>(y[f]||0)-(x[f]||0)).slice(0,20),M=['🥇','🥈','🥉'];
-    el.innerHTML=a.map((p,i)=>`<div class="card row">${M[i]||(i+1)+'.'}${av(p.name,p.photo,'')}<div style="flex:1;font-weight:600">${esc(p.name||'Анонім')}</div><b style="color:var(--p)">${f==='kisses'?'💋':'🎁'} ${+p[f]||0}</b></div>`).join('');
+    el.innerHTML=a.map((p,i)=>`<div class="card row">${M[i]||(i+1)+'.'}${av(p.name,p.photo,'')}<div style="flex:1;font-weight:600">${esc(p.name||'Анонім')}</div><b style="color:var(--p)">${({kisses:'💋',gifts:'🎁',music:'🎵'})[f]} ${+p[f]||0}</b></div>`).join('');
   }catch(e){el.innerHTML='<div class="mu" style="text-align:center">❌ Помилка</div>'}
 }
 document.querySelectorAll('#pgTop .sel button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pgTop .sel button').forEach(x=>x.classList.toggle('on',x===b));loadLb(b.dataset.f)});
@@ -408,6 +419,7 @@ function addGuest(conn,m){
 function removePlayer(n){
   const idx=order.indexOf(n);if(idx<0)return;
   order.splice(idx,1);delete P[n];
+  if(mOwner===n){mOwner='';bc({t:'mstop',from:n})}
   if(G.started){
     if(order.length<2)return endGame('Замало гравців');
     if(G.voting){finishVote()}
@@ -419,6 +431,8 @@ function removePlayer(n){
 }
 
 const bc=m=>{Object.values(guests).forEach(c=>{try{c.send(m)}catch(e){}});onMsg(m)};
+let mOwner='';
+function relay(m,from){Object.entries(guests).forEach(([n,c])=>{if(n!==from)try{c.send({...m,from})}catch(e){}});if(from!==me)onMsg({...m,from})}
 const pushState=()=>bc({t:'state',P,order,G});
 function send(m){if(isHost)hostIn(m,me);else if(hostConn)try{hostConn.send(m)}catch(e){}}
 
@@ -430,7 +444,9 @@ function hostIn(m,from){
     case 'spin':if(G.started&&!G.busy&&order[G.si]===from)hostSpin();break;
     case 'vote':handleVote(from,m.yes);break;
     case 'gift':hostGift(from,m);break;
-    case 'react':if(['🔥','😂','👀','💀','👏'].includes(m.e))bc({t:'react',e:m.e,from});break;
+    case 'mhead':if(mOwner&&mOwner!==from)break;mOwner=from;relay({t:'mhead',name:String(m.name||'').slice(0,40),total:+m.total||0},from);break;
+    case 'mchunk':if(mOwner===from)relay({t:'mchunk',i:m.i,d:m.d},from);break;
+    case 'mstop':if(mOwner===from){mOwner='';relay({t:'mstop'},from)}break;
   }
 }
 function startGame(){
@@ -501,7 +517,9 @@ function onMsg(m){
     case 'next':closeVote();break;
     case 'end':closeVote();$('oGift').classList.remove('on');if(m.msg)bar(m.msg,'ok');break;
     case 'chat':addMsg(m);break;
-    case 'react':fly(m.e);break;
+    case 'mhead':if(m.from===me)break;stopAudio();cur=-1;mOwnerC=m.from;mbuf={c:[],total:m.total,name:m.name,from:m.from,got:0};addEv(`🎵 ${m.from} вмикає: ${m.name}`);renderTracks();$('nowP').textContent=`⏳ "${m.name}"... 0%`;break;
+    case 'mchunk':if(m.from===me||!mbuf||mbuf.from!==m.from)break;mbuf.c[m.i]=m.d;mbuf.got++;$('nowP').textContent=`⏳ "${mbuf.name}"... ${Math.round(mbuf.got/mbuf.total*100)}%`;if(mbuf.got>=mbuf.total){const b=mbuf;mbuf=null;playRemote(b.c.join(''),b.name)}break;
+    case 'mstop':if(m.from===me)break;stopAudio();mbuf=null;mOwnerC='';renderTracks();$('nowP').textContent='';addEv('⏹ '+m.from+' зупинив музику');break;
     case 'giftev':{const g=GIFTS[m.i];if(!g)break;fly(g.i);beep(880,.1);beep(1318,.2,.08);addEv(`${g.i} ${m.from} дарує подарунок → ${m.to}`);if(m.from===me)lbAdd('gifts');break}
     case 'closed':bar('Хост видалив кімнату','err');resetHome();break;
   }
@@ -534,6 +552,7 @@ function leave(){
   hostConn=null;resetHome();
 }
 function cleanup(){
+  stopAudio();cur=-1;mOwnerC='';mOwner='';mbuf=null;$('mpanel').classList.remove('on');$('musicBtn').classList.remove('on');renderTracks();
   Object.values(timers).forEach(clearTimeout);clearInterval(cdI);
   if(isHost)unregRoom();
   try{peer&&peer.destroy()}catch(e){}
@@ -607,15 +626,14 @@ function onResult(m){
   const bb=$('vBar');bb.style.transition='none';bb.style.width='0';
   $('vAsk').style.display='none';$('vWait').style.display='none';$('vSt').textContent='';
   $('vRes').style.display='block';
-  const t=$('vResT'),ice=$('vIce');
+  const t=$('vResT');
   if(m.both){
     sKiss();haptic('ok');t.textContent='ПОЦІЛУНОК! 💋';t.style.color='var(--p)';
-    ice.style.display='block';ice.textContent='💬 '+ICE[Math.floor(Math.random()*ICE.length)];
     for(let i=0;i<8;i++)setTimeout(()=>fly(['💋','❤️','💕','✨'][i%4]),i*80);
     addEv(`💋 ${m.a} і ${m.b} поцілувались! +🪙${G&&G.blitz?KISS*2:KISS} кожному`);
     if(me===m.a||me===m.b){st.kisses++;save();lbAdd('kisses')}
   }else{
-    sNo();haptic('err');ice.style.display='none';t.style.color='#aaa';
+    sNo();haptic('err');t.style.color='#aaa';
     t.textContent=!m.ya&&!m.yb?'ОБИДВА ВІДМОВИЛИ 🙈':!m.ya?m.a+' відмовив(ла) 🙈':m.b+' відмовив(ла) 🙈';
     addEv(`🙈 ${!m.ya?m.a:m.b} відмовив(ла)`);
   }
@@ -625,7 +643,6 @@ function closeVote(keepVote){
   if(!keepVote)vote=null;
   document.querySelectorAll('.dot').forEach(d=>d.classList.remove('glow'));
 }
-const react=e=>{haptic('light');fly(e);send({t:'react',e})};
 
 // ---------- gifts ----------
 function dotTap(i){
@@ -642,10 +659,53 @@ function giveGift(i,j){
   $('oGift').classList.remove('on');send({t:'gift',to:n,i:j});
 }
 
+// ---------- music ----------
+let tracks=[],audio=null,vol=.6,mOwnerC='',cur=-1,mbuf=null;
+function toggleMusic(){$('mpanel').classList.toggle('on');$('musicBtn').classList.toggle('on',$('mpanel').classList.contains('on'));$('chat').classList.remove('on');renderTracks()}
+function addTracks(inp){[...inp.files].forEach(f=>tracks.push({name:f.name.replace(/\.[^/.]+$/,'').slice(0,28),file:f,url:URL.createObjectURL(f)}));inp.value='';renderTracks()}
+function setVol(v){vol=v/100;if(audio)audio.volume=vol}
+function stopAudio(){if(audio){audio.pause();audio=null}}
+function renderTracks(){
+  const el=$('trackList');if(!el)return;
+  if(mOwnerC&&mOwnerC!==me){el.innerHTML=`<div class="mu" style="text-align:center;padding:6px 0;color:var(--p)">🎵 Зараз грає ${esc(mOwnerC)}</div>`;return}
+  el.innerHTML=tracks.length?tracks.map((t,i)=>`<div class="track ${cur===i?'on':''}" onclick="playTrack(${i})">🎵<span>${esc(t.name)}</span>${cur===i?'<b>♫</b>':''}</div>`).join(''):'<div class="mu" style="text-align:center;padding:6px 0">Немає треків — додай з телефону 👇</div>';
+}
+function playTrack(i){
+  if(mOwnerC&&mOwnerC!==me)return bar('🎵 Зараз грає '+mOwnerC,'info');
+  stopAudio();
+  if(cur===i){cur=-1;mOwnerC='';send({t:'mstop'});renderTracks();$('nowP').textContent='';return}
+  const t=tracks[i];if(!t)return;
+  cur=i;mOwnerC=me;
+  audio=new Audio(t.url);audio.volume=vol;
+  audio.onended=()=>{cur=-1;audio=null;mOwnerC='';send({t:'mstop'});renderTracks();$('nowP').textContent=''};
+  audio.play().catch(()=>bar('Помилка відтворення','err'));
+  $('nowP').textContent='▶ '+t.name;renderTracks();addEv('🎵 '+me+' вмикає: '+t.name);lbAdd('music');
+  if(order.length<2)return;
+  if(t.file.size>8*1024*1024)return bar('Файл > 8 МБ: грає тільки в тебе','info');
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const b=e.target.result,C=12000,total=Math.ceil(b.length/C);let k=0;
+    send({t:'mhead',name:t.name,total});
+    (function nx(){
+      if(cur!==i)return;
+      if(k>=total){$('nowP').textContent='▶ '+t.name;return}
+      send({t:'mchunk',i:k,d:b.slice(k*C,(k+1)*C)});k++;
+      if(k%10===0)$('nowP').textContent='📤 '+Math.round(k/total*100)+'%';
+      setTimeout(nx,20);
+    })();
+  };
+  rd.readAsDataURL(t.file);
+}
+function playRemote(b64,name){
+  stopAudio();audio=new Audio(b64);audio.volume=vol;
+  audio.onended=()=>{audio=null;mOwnerC='';renderTracks();$('nowP').textContent=''};
+  audio.play().then(()=>{$('nowP').textContent='▶ '+name}).catch(()=>{$('nowP').textContent='▶ Натисни для звуку: '+name;$('nowP').onclick=()=>{audio&&audio.play();$('nowP').textContent='▶ '+name;$('nowP').onclick=null}});
+}
+
 // ---------- chat ----------
 let unread=0;
 function toggleChat(){
-  const c=$('chat');c.classList.toggle('on');
+  const c=$('chat');c.classList.toggle('on');$('mpanel').classList.remove('on');$('musicBtn').classList.remove('on');
   if(c.classList.contains('on')){unread=0;updBadge();setTimeout(()=>{$('msgs').scrollTop=1e9},60);$('chatInp').focus()}
 }
 function updBadge(){$('chatBtn').textContent=unread?'💬 '+unread:'💬'}
